@@ -4,7 +4,7 @@ url: https://datahub.io/core/working-satellites
 image: chart.png
 alt: Bar chart of working satellites by owner, 26 December 2026. SpaceX has 11,170. The next, Eutelsat OneWeb, has 684 and Amazon 452. Source, Jonathan McDowell's GCAT.
 utm_campaign: working_satellites
-factcheck: PENDING
+factcheck: independent agent, 27 December 2026
 ---
 
 # Promotion pack: working-satellites
