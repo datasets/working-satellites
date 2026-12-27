@@ -240,7 +240,7 @@
     {
       "name": "owners",
       "title": "SpaceX has more working satellites than the rest of the world put together",
-      "description": "Working satellites by owner, the ten largest, 26 December 2026. SpaceX has 11,170 of 17,519. The rest of the world has 6,349.",
+      "description": "Working satellites by owner, the nine largest, 26 December 2026. SpaceX has 11,170 of 17,519. The rest of the world has 6,349.",
       "resources": [
         "owners"
       ],
@@ -268,7 +268,7 @@
             ]
           },
           {
-            "filter": "datum.rk <= 10"
+            "filter": "datum.rk <= 9"
           }
         ],
         "layer": [
@@ -302,7 +302,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    14600
+                    17500
                   ]
                 }
               },
@@ -362,7 +362,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    14600
+                    17500
                   ]
                 }
               },
