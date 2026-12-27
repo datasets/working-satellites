@@ -9,4 +9,4 @@ The raw files change most days and are not kept here. What the columns mean: htt
 
 Licence: "GCAT is released under the Creative Commons CC-BY licence" and "Licence: CC-BY-4.0" (https://planet4589.org/space/gcat/).
 
-Changes made: codes for owners, countries, kinds and purposes turned into plain names; one owner under several codes merged (OneWeb, the US National Reconnaissance Office, the Chinese military's space arm); only the first purpose kept where there are two; launch dates without the time of day; zombies left out of the counts by owner and country.
+Changes made: codes for owners, countries, kinds and purposes turned into plain names; one owner under several codes merged (OneWeb, the US Space Force, the US National Reconnaissance Office, the Chinese military's space arm); only the first purpose kept where there are two; launch dates without the time of day; zombies left out of the counts by owner and country.

@@ -101,6 +101,11 @@
             "description": "Company, civil government, military or intelligence, or university, amateur or non-profit."
           },
           {
+            "name": "built_by",
+            "type": "string",
+            "description": "Who built it."
+          },
+          {
             "name": "purpose",
             "type": "string",
             "description": "Main purpose. (uncertain) marks the catalogue's guesses."
@@ -123,7 +128,7 @@
           {
             "name": "highest_km",
             "type": "number",
-            "description": "Greatest height of its early orbit, kilometres."
+            "description": "Greatest height of its early orbit, kilometres. Negative means it was leaving Earth for good."
           },
           {
             "name": "tilt_degrees",

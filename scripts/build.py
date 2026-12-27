@@ -10,13 +10,12 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://planet4589.org/space/gcat/tsv/"
 HEAD = "JCAT Piece Name LaunchDate LState Owner OwnState UNState Manu ManuState LaunchMass DryMass Class Category TF MVR Perigee Apogee Inc GeoLong OpOrbit".split()
 # plain names for the largest owners; the rest use the catalogue's own
-OWNER = {"SPXS": "SpaceX", "ONEWEBE": "Eutelsat OneWeb", "KUIP": "Amazon", "SFSSC": "US Space Force", "NROC": "US National Reconnaissance Office", "ZXW": "China SatNet", "YUANX": "Shanghai Spacecom", "JHB": "Chinese military", "PLAN": "Planet", "SDA": "US Space Development Agency", "IRIDS": "Iridium"}
+OWNER = {"SPXS": "SpaceX", "ONEWEBE": "Eutelsat OneWeb", "KUIP": "Amazon", "SFSSC": "US Space Force", "AFSMC": "US Space Force", "SMC": "US Space Force", "NROC": "US National Reconnaissance Office", "ZXW": "China SatNet", "YUANX": "Shanghai Spacecom", "JHB": "Chinese military", "PLAN": "Planet", "SDA": "US Space Development Agency", "IRIDS": "Iridium"}
 FLEET = {"ONEWEB": "Eutelsat OneWeb", "NRO": "US National Reconnaissance Office", "ZZB": "Chinese military"}  # one owner, several codes over time
 COUNTRY = {"US": "United States", "UK": "United Kingdom", "RU": "Russia", "SU": "Soviet Union", "CN": "China", "TR": "Türkiye", "KR": "South Korea", "KP": "North Korea", "TW": "Taiwan", "HK": "Hong Kong", "I-EU": "European Union", "I-ESA": "European Space Agency", "CZ": "Czechia"}
 TIDY = {"Phillipines": "Philippines", "Balaeric Is.": "Spain", "Solomon Is.": "Solomon Islands", "UAE": "United Arab Emirates", "ARABSAT": "Arabsat (several countries)", "EUMETSAT": "Eumetsat (several countries)", "INMARSAT": "Inmarsat (several countries)", "RASCOM": "Rascom (several countries)"}
 PURPOSE = {"COM": "Communications", "IMG": "Taking pictures", "IMG-R": "Radar images", "TECH": "Testing technology", "NAV": "Navigation", "SIG": "Listening in", "MET": "Weather", "MET-RO": "Weather", "SCI": "Science", "EOSCI": "Earth science", "AST": "Astronomy", "PLAN": "Deep space", "SS": "Human spaceflight", "EW": "Missile warning", "WEAPON": "Weapon", "GEOD": "Measuring Earth's shape", "EDU": "Education", "CAL": "Calibration", "BIO": "Biology", "INF": "Infrastructure", "MGRAV": "Microgravity", "MISC": "Other", "TARG": "Target", "RV": "Re-entry craft"}
 KIND = {"A": "university, amateur or non-profit", "B": "company", "C": "civil government", "D": "military or intelligence"}
-STATUS = {"Z": "zombie", "E": "working beyond Earth orbit"}
 MONTH = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 
 def fetch(path):
@@ -42,9 +41,9 @@ num = lambda v: f"{float(v):g}" if re.fullmatch(r"-?\d+(\.\d+)?", v) else ""
 out = []
 for r in rows:
     d = re.match(r"(\d{4}) (\w{3})(?: +(\d+))?", r["LaunchDate"]); assert d, r
-    first = r["Category"].split("/")[0].strip("?* "); assert first in PURPOSE and r["Class"][0] in KIND, r
-    out.append({"id": r["JCAT"], "name": r["Name"], "launch_date": f"{d[1]}-{MONTH[d[2]]:02}-{int(d[3]):02}" if d[3] else "", "launch_year": d[1], "owner": name(r["Owner"]), "owner_country": country(r["OwnState"]), "owner_kind": KIND[r["Class"][0]], "purpose": PURPOSE[first] + (" (uncertain)" if "?" in r["Category"].split("/")[0] else ""),
-                "status": STATUS.get(r["TF"], "working"), "can_change_orbit": "yes" if r["MVR"] == "M" else "", "lowest_km": num(r["Perigee"]), "highest_km": num(r["Apogee"]), "tilt_degrees": num(r["Inc"]), "launch_mass_kg": num(r["LaunchMass"])})
+    first = r["Category"].split("/")[0].strip("?* "); assert r["Class"][0] in KIND, r
+    out.append({"id": r["JCAT"], "name": r["Name"], "launch_date": f"{d[1]}-{MONTH[d[2]]:02}-{int(d[3]):02}" if d[3] else "", "launch_year": d[1], "owner": name(r["Owner"]), "owner_country": country(r["OwnState"]), "owner_kind": KIND[r["Class"][0]], "built_by": name(r["Manu"]), "purpose": PURPOSE.get(first, "Other") + (" (uncertain)" if "?" in r["Category"].split("/")[0] else ""),
+                "status": "zombie" if r["TF"] == "Z" else "working beyond Earth orbit" if r["TF"] == "E" or r["OpOrbit"] in ("EEO", "CLO") else "working", "can_change_orbit": "yes" if r["MVR"] == "M" else "", "lowest_km": num(r["Perigee"]), "highest_km": num(r["Apogee"]), "tilt_degrees": num(r["Inc"]), "launch_mass_kg": num(r["LaunchMass"])})
 assert len(out) > 10000 and len({r["id"] for r in out}) == len(out), len(out)
 def write(file, rows):
     with open(ROOT / "data" / file, "w", newline="", encoding="utf-8") as h: w = csv.DictWriter(h, list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
