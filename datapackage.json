@@ -1,0 +1,519 @@
+{
+  "name": "working-satellites",
+  "title": "Working Satellites: Who Owns What Is in Orbit",
+  "description": "SpaceX has more working satellites than the rest of the world put together. Every satellite still working, with its owner, country, purpose, launch date and height, updated weekly.",
+  "keywords": [
+    "satellites in orbit",
+    "how many satellites are in space",
+    "Starlink satellites",
+    "SpaceX satellites",
+    "active satellites",
+    "satellites by country",
+    "satellite list",
+    "GCAT"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jonathan McDowell, General Catalog of Artificial Space Objects",
+      "path": "https://planet4589.org/space/gcat/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "maxLagDays": 60,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "satellites": {
+          "key": "id",
+          "maxKeyLoss": 0.15
+        },
+        "owners": {
+          "key": "owner",
+          "maxKeyLoss": 0.2
+        },
+        "countries": {
+          "key": "owner_country",
+          "maxKeyLoss": 0.2
+        },
+        "history": {
+          "key": "date",
+          "maxKeyLoss": 0,
+          "dateField": "date"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "satellites",
+      "path": "data/satellites.csv",
+      "title": "Every satellite still working",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "The catalogue's number for the satellite."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the satellite."
+          },
+          {
+            "name": "launch_date",
+            "type": "date",
+            "description": "Day it was launched, UTC."
+          },
+          {
+            "name": "launch_year",
+            "type": "year",
+            "description": "Year it was launched."
+          },
+          {
+            "name": "owner",
+            "type": "string",
+            "description": "Who owns or runs it."
+          },
+          {
+            "name": "owner_country",
+            "type": "string",
+            "description": "Country of the owner."
+          },
+          {
+            "name": "owner_kind",
+            "type": "string",
+            "description": "Company, civil government, military or intelligence, or university, amateur or non-profit."
+          },
+          {
+            "name": "purpose",
+            "type": "string",
+            "description": "Main purpose. (uncertain) marks the catalogue's guesses."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "working; working beyond Earth orbit; or zombie, which means nobody uses it but it still sends a signal."
+          },
+          {
+            "name": "can_change_orbit",
+            "type": "string",
+            "description": "yes if it can move itself to another orbit."
+          },
+          {
+            "name": "lowest_km",
+            "type": "number",
+            "description": "Lowest height of its early orbit, kilometres."
+          },
+          {
+            "name": "highest_km",
+            "type": "number",
+            "description": "Greatest height of its early orbit, kilometres."
+          },
+          {
+            "name": "tilt_degrees",
+            "type": "number",
+            "description": "Tilt of its orbit to the equator, degrees."
+          },
+          {
+            "name": "launch_mass_kg",
+            "type": "number",
+            "description": "Mass at launch, kilograms."
+          }
+        ]
+      }
+    },
+    {
+      "name": "owners",
+      "path": "data/owners.csv",
+      "title": "Working satellites by owner",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "owner"
+        ],
+        "fields": [
+          {
+            "name": "owner",
+            "type": "string",
+            "description": "Who owns or runs them."
+          },
+          {
+            "name": "owner_country",
+            "type": "string",
+            "description": "Country of the owner."
+          },
+          {
+            "name": "satellites",
+            "type": "integer",
+            "description": "Working satellites."
+          },
+          {
+            "name": "share_percent",
+            "type": "number",
+            "description": "Share of all working satellites, percent."
+          }
+        ]
+      }
+    },
+    {
+      "name": "countries",
+      "path": "data/countries.csv",
+      "title": "Working satellites by country of the owner",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "owner_country"
+        ],
+        "fields": [
+          {
+            "name": "owner_country",
+            "type": "string",
+            "description": "Country of the owner."
+          },
+          {
+            "name": "satellites",
+            "type": "integer",
+            "description": "Working satellites."
+          },
+          {
+            "name": "share_percent",
+            "type": "number",
+            "description": "Share of all working satellites, percent."
+          }
+        ]
+      }
+    },
+    {
+      "name": "history",
+      "path": "data/history.csv",
+      "title": "How many satellites were working, week by week from December 2026",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day the catalogue was updated."
+          },
+          {
+            "name": "working",
+            "type": "integer",
+            "description": "Working satellites."
+          },
+          {
+            "name": "spacex",
+            "type": "integer",
+            "description": "Working satellites owned by SpaceX."
+          },
+          {
+            "name": "zombies",
+            "type": "integer",
+            "description": "Unused satellites that still send a signal."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "owners",
+      "title": "SpaceX has more working satellites than the rest of the world put together",
+      "description": "Working satellites by owner, the ten largest, 26 December 2026. SpaceX has 11,170 of 17,519. The rest of the world has 6,349.",
+      "resources": [
+        "owners"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.satellites)",
+            "as": "v"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rk"
+              }
+            ],
+            "sort": [
+              {
+                "field": "v",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rk <= 10"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "owner",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 200,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'US National Reconnaissance Office' ? 'US spy agency' : datum.label == 'US Space Development Agency' ? 'US Space Dev. Agency' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    14600
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.owner == 'SpaceX'",
+                  "value": "#111827"
+                },
+                "value": "#c9ced6"
+              },
+              "tooltip": [
+                {
+                  "field": "owner",
+                  "type": "nominal",
+                  "title": "Owner"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Working satellites",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "owner",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 200,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'US National Reconnaissance Office' ? 'US spy agency' : datum.label == 'US Space Development Agency' ? 'US Space Dev. Agency' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    14600
+                  ]
+                }
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ",d"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "countries",
+      "title": "Three in four working satellites are American",
+      "description": "Working satellites by the owner's country, the ten largest, 26 December 2026. America has 13,378, more than eight times as many as China.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.satellites)",
+            "as": "v"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rk"
+              }
+            ],
+            "sort": [
+              {
+                "field": "v",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rk <= 10"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "owner_country",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 200,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'US National Reconnaissance Office' ? 'US spy agency' : datum.label == 'US Space Development Agency' ? 'US Space Dev. Agency' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    17500
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.owner_country == 'United States'",
+                  "value": "#111827"
+                },
+                "value": "#c9ced6"
+              },
+              "tooltip": [
+                {
+                  "field": "owner_country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Working satellites",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "owner_country",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": "",
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelLimit": 200,
+                  "labelColor": "#111827",
+                  "labelExpr": "datum.label == 'US National Reconnaissance Office' ? 'US spy agency' : datum.label == 'US Space Development Agency' ? 'US Space Dev. Agency' : datum.label"
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    17500
+                  ]
+                }
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ",d"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
