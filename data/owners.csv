@@ -1,9 +1,9 @@
 owner,owner_country,satellites,share_percent
-SpaceX,United States,11170,63.76
+SpaceX,United States,11168,63.71
 Eutelsat OneWeb,United Kingdom,684,3.90
 Amazon,United States,452,2.58
 US National Reconnaissance Office,United States,346,1.97
-US Space Force,United States,339,1.94
+US Space Force,United States,339,1.93
 China SatNet,China,298,1.70
 Shanghai Spacecom,China,253,1.44
 Chinese military,China,195,1.11
@@ -11,9 +11,9 @@ Planet,United States,125,0.71
 US Space Development Agency,United States,114,0.65
 Aerospace Defence Forces,Russia,83,0.47
 Iridium,United States,80,0.46
+Spacetime Daoyu Technology Ltd,China,76,0.43
 China National Space Administration,China,71,0.41
 Chang Guang Satellite Technology Ltd,China,70,0.40
-Spacetime Daoyu Technology Ltd,China,65,0.37
 Indian Space Research Organization,India,56,0.32
 OOO 'Byuro 1440',Russia,52,0.30
 Spire,United States,52,0.30
@@ -44,8 +44,8 @@ Russian Ministry of Defense,Russia,20,0.11
 Special Technology Center,Russia,20,0.11
 State Surveying and Mapping Geographic Information Bureau,China,19,0.11
 UnseenLabs SAS,France,19,0.11
+BlackSky Global,United States,17,0.10
 Plan-S Satellite and Space Technologies,Türkiye,17,0.10
-BlackSky Global,United States,16,0.09
 Chinese Academy of Sciences,China,15,0.09
 Gonets Satellite Systems,Russia,15,0.09
 Korea Advanced Institute for Space Technology,South Korea,15,0.09
@@ -324,7 +324,6 @@ Asia Broadcast Satellite (Hong Kong) Ltd.,Hong Kong,2,0.01
 Asia-Pacific Satellite Broadband Communication (Shenzhen),China,2,0.01
 Aurora Star Tech Co. Ltd.,China,2,0.01
 Avanti Communications Group plc,United Kingdom,2,0.01
-Beijing Joint Aerospace Tech Co. Ltd.,China,2,0.01
 Belarus Academy of Sciences,Belarus,2,0.01
 Brazilian Air Force,Brazil,2,0.01
 "Bronco Space, Cal Poly Pomona",United States,2,0.01
@@ -478,6 +477,7 @@ Bangladesh Communications Satellite Company Ltd,Bangladesh,1,0.01
 Basalt Technologies,United States,1,0.01
 Beijing Aerospace World View Information Technology Ltd,China,1,0.01
 Beijing Future Aerospace Sci Tech Research Inst Co Ltd,China,1,0.01
+Beijing Joint Aerospace Tech Co. Ltd.,China,1,0.01
 Beijing Sixiang Aishu Keji YG,China,1,0.01
 Beijing guidao chenguang keji YG,China,1,0.01
 Belarusian State Univesity,Belarus,1,0.01
@@ -806,6 +806,7 @@ Weathernews Inc.,Japan,1,0.01
 Wichita State Unviersity,United States,1,0.01
 Worldspace Inc.,United States,1,0.01
 Xiamen Tianwei Technology Co. Ltd.,China,1,0.01
+Xingtu Measurement and Control,China,1,0.01
 "Xplore, Inc.",Canada,1,0.01
 Yahsat Brasil,Brazil,1,0.01
 Yonago National College of Technology,Japan,1,0.01
